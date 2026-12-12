@@ -95,7 +95,9 @@ jobs:
         with:
           path: ${{ env.TBUILD }}\ThirdParty
           key: ${{ runner.OS }}-x64-third-party-${{ env.CACHE_KEY }}-done
-          restore-keys: ${{ runner.OS }}-x64-third-party-${{ env.CACHE_KEY }}-
+          restore-keys: |
+            ${{ runner.OS }}-x64-third-party-${{ env.CACHE_KEY }}-
+            ${{ runner.OS }}-x64-third-party-
 
       - name: Libraries cache.
         id: cache-libs
@@ -103,7 +105,9 @@ jobs:
         with:
           path: ${{ env.LibrariesPath }}
           key: ${{ runner.OS }}-x64-libs-${{ env.CACHE_KEY }}-done
-          restore-keys: ${{ runner.OS }}-x64-libs-${{ env.CACHE_KEY }}-
+          restore-keys: |
+            ${{ runner.OS }}-x64-libs-${{ env.CACHE_KEY }}-
+            ${{ runner.OS }}-x64-libs-
 
       - name: Libraries.
         timeout-minutes: 300
